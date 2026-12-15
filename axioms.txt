@@ -1,0 +1,11 @@
+'TorusSupermult.Theory.three_torsion_reducible_iff_3ap_free' does not depend on any axioms
+'TorusSupermult.Theory.odd_group_product_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusSupermult.Theory.f3_pow_d_reducible_iff_cap' depends on axioms: [propext, Quot.sound]
+'TorusSupermult.Witnesses.BitTree.get_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusSupermult.Witnesses.fibre3_51_reducible_certified' does not depend on any axioms
+'TorusSupermult.Witnesses.fibre3_51_profile' does not depend on any axioms
+'TorusSupermult.Witnesses.m33_and_m34_exact_caps_certified' does not depend on any axioms
+'TorusSupermult.Witnesses.m52_and_m53_strict_supermult' does not depend on any axioms
+'TorusSupermult.Witnesses.m73_strict_supermult_77' does not depend on any axioms
+'TorusSupermult.Witnesses.m54_strict_supermult_103' does not depend on any axioms
+'TorusSupermult.Witnesses.m92_m112_m132_strict_supermult' does not depend on any axioms

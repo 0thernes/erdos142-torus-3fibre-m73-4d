@@ -1,0 +1,7 @@
+name = "TorusSupermult"
+version = "1.0.0"
+defaultTargets = ["TorusSupermult"]
+
+[[lean_lib]]
+name = "TorusSupermult"
+moreLeanArgs = ["-DautoImplicit=false"]

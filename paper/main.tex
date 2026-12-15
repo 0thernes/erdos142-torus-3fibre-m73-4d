@@ -1,0 +1,204 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[3-Torsion Collapse, Odd-Group Supermultiplicativity, and 3D/4D Torus Records]{%
+Universal $3$-Torsion Reducibility Collapse ($M(3, d) = \operatorname{cap}(\F_3^d)$),\\
+Odd-Group Product Supermultiplicativity, a $51$-Point $3$-Fibre Witness\\
+on $\F_7^2 \times \F_3$, and Strict $2$D/$3$D/$4$D Reducible Torus Records}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 05B25, 51E21, 05D05, 68V20}
+\keywords{Erd\H{o}s Problem \#142, reducible sets, Elsholtz--Roth torus lifting, cap sets, 3-fibre bottleneck, supermultiplicativity, binary trie verification, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We attack Anomaly~\#21 (the $7 \times 7$ torus $3$-fibre bottleneck \texttt{dossier\#4} and
+higher-dimensional reducible torus blocks $M(m, d)$) of the High-Strangeness Frontier of
+Erd\H{o}s Problem~\#142 in a standalone, zero-Mathlib Lean~4.35.0 formalization
+(\texttt{TorusSupermult}, $11$ main theorems, $8$ zero-axiom \texttt{[]}, verified across
+Lean~4.35.0, \texttt{leanchecker --fresh}, and the Rust kernel \texttt{nanoda\_bin}):
+\begin{enumerate}
+  \item \textbf{Universal $3$-Torsion Collapse Theorem (Theorem~\ref{thm:collapse}):}
+  Over \emph{any} characteristic-$3$ abelian group—and in particular over $\F_3^d$ for
+  \emph{every} dimension $d \in \N$—the midpoint relation $x + y = 2p$ is symmetric in $\{x, y, p\}$.
+  We prove unconditionally that a subset $S \subseteq \F_3^d$ is Elsholtz--Roth reducible
+  \emph{if and only if} $S$ is $3$-AP-free (a cap set), establishing $M(3, d) = \operatorname{cap}(\F_3^d)$
+  for every $d \ge 1$ (\id{three_torsion_reducible_iff_3ap_free} [zero axioms!],
+  \id{f3_pow_d_reducible_iff_cap}), and explicitly certifying the $9$-cap in $\F_3^3$ and the
+  elliptic-quadric Pellegrino $20$-cap in $\F_3^4$ (\id{m33_and_m34_exact_caps_certified}).
+
+  \item \textbf{Universal Odd-Group Product Supermultiplicativity (Theorem~\ref{thm:prod}):}
+  For \emph{any} two odd abelian groups $G_1, G_2$ and \emph{any} reducible subsets
+  $A \subseteq G_1$, $B \subseteq G_2$, we prove that the Cartesian product $A \times B \subseteq G_1 \times G_2$
+  is reducible (\id{odd_group_product_reducible}), yielding $M(m, d_1 + d_2) \ge M(m, d_1) M(m, d_2)$
+  universally for all odd $m \ge 1$ and all $d_1, d_2 \ge 1$.
+
+  \item \textbf{Certified $51$-Point $3$-Fibre Witness on $\F_7^2 \times \F_3$ and Strict $2$D/$3$D/$4$D Supermultiplicativity Records (Theorem~\ref{thm:witnesses}):}
+  Introducing a formally verified sparse binary trie (\id{BitTree.get_insert}) for $O(r^2 \log N)$
+  pure-kernel reverse-peeling certification, we prove with \emph{zero axioms} all ten explicit
+  torus witnesses summarized in Table~\ref{tab:torus}: a $51$-point $(18, 17, 16)$ reducible
+  $3$-fibre on $\F_7^2 \times \F_3$ ($51/147 = 17/49$, beating the product bound $19 \cdot 2 = 38$
+  by $+13$ and narrowing \texttt{dossier\#4} to $[51, 55]$), strict $3$D supermultiplicativity
+  $M(5, 3) \ge 33 > 30$ and $M(7, 3) \ge 77 > 19 \cdot 4 = 76$, strict $4$D supermultiplicativity
+  $M(5, 4) \ge 103 > 10^2 = 100$, and strict $2$D supermultiplicativity at $m = 5, 9, 11, 13$
+  ($10 > 9$, $27 > 25$, $38 > 36$, $51 > 49$).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work establishes structural laws and exact lower-bound witnesses for
+Elsholtz--Roth reducible torus sets.
+\end{abstract}
+
+\maketitle
+
+\section{Universal Theory: $3$-Torsion Collapse and Product Supermultiplicativity}
+
+On an odd abelian group $(G, +)$ (characterized by commutativity and $2$-cancellation
+$x + x = y + y \implies x = y$, \id{OddAbGroup}), a point $p \in S$ is \emph{free} in $S$ if no
+distinct $x, y \in S$ satisfy $x + y = 2p$, and $S \subseteq G$ is \emph{reducible} if every
+nonempty subset $T \subseteq S$ contains a free point (\id{IsReducible}). On finite $G$,
+reducibility is equivalent to admitting a total peeling order (or reverse-peeling construction
+order $[p_0, \dots, p_{r-1}]$ where each $p_i$ is free in $\{p_0, \dots, p_i\}$, i.e., no
+$j < i$ satisfies $2 p_i - p_j \in \{p_0, \dots, p_{i-1}\}$).
+
+\begin{theorem}[$3$-Torsion Collapse Theorem]
+\label{thm:collapse}
+In every characteristic-$3$ odd abelian group (satisfying $x + y = 2p \iff x + p = 2y$,
+\id{Char3Group}), a subset $S$ is reducible if and only if $S$ is $3$-AP-free
+(\id{three_torsion_reducible_iff_3ap_free}, zero axioms). Instantiating on $\F_3^d$ proves
+$M(3, d) = \operatorname{cap}(\F_3^d)$ for every $d \in \N$ (\id{f3_pow_d_reducible_iff_cap}).
+\end{theorem}
+
+\begin{proof}
+Every $3$-AP-free set has all elements free in every subset. Conversely, if $S$ is reducible and
+contains a nontrivial $3$-AP $x + y = 2p$ ($x \ne y$), then $x, y, p$ are pairwise distinct and the
+$3$-element subset $T = \{x, y, p\} \subseteq S$ has \emph{no} free point because $x+y=2p$,
+$y+p=2x$, and $x+p=2y$, contradicting reducibility.
+\end{proof}
+
+\begin{theorem}[Universal Odd-Group Product Supermultiplicativity]
+\label{thm:prod}
+If $A \subseteq G_1$ and $B \subseteq G_2$ are reducible subsets of odd abelian groups, then
+$A \times B \subseteq G_1 \times G_2$ is reducible (\id{odd_group_product_reducible}).
+\end{theorem}
+
+\begin{proof}
+Given any nonempty $T \subseteq A \times B$, project $T_1 = \{a \in G_1 : \exists b,\,(a,b) \in T\} \subseteq A$
+and select a free point $a^* \in T_1$. Then restrict to the fibre
+$T_2 = \{b \in G_2 : (a^*, b) \in T\} \subseteq B$ and select a free point $b^* \in T_2$. Any
+midpoint relation $(p_1, p_2) + (q_1, q_2) = 2(a^*, b^*)$ in $T$ forces $p_1 = q_1$ by freedom of
+$a^*$ in $T_1$, hence $p_1 = q_1 = a^*$ by $2$-cancellation in $G_1$, and then $p_2 = q_2$ by
+freedom of $b^*$ in $T_2$.
+\end{proof}
+
+\section{Kernel-Certified $3$-Fibre, $2$D, $3$D, and $4$D Torus Witnesses}
+
+To certify reverse-peeling orders up to $r = 103$ on $N = 625$ inside pure type-theoretic kernels
+(Lean~4, \texttt{leanchecker}, and Rust \texttt{nanoda\_bin}) without linear-time array updates, we
+implement a depth-$10$ sparse binary trie \id{BitTree} with formally verified insert-lookup
+soundness $(t.\operatorname{insert}\,d\,k).\operatorname{get}\,d\,x = ((x == k) \lor t.\operatorname{get}\,d\,x)$
+for all $k, x < 2^d$ (\id{BitTree.get_insert}).
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{All ten zero-axiom kernel-certified reducible torus witnesses in \texttt{TorusSupermult.Witnesses}.}
+\label{tab:torus}
+\begin{tabular}{@{}lcrrcl@{}}
+\toprule
+Group $G$ & $|G|$ & $|S|$ & Baseline & Margin & Lean Theorem (0 Axioms) \\
+\midrule
+$\F_7^2 \times \F_3$ ($3$-fibre) & $147$ & $\mathbf{51}$ & $19 \cdot 2 = 38$ & $+13$ & \id{fibre3_51_reducible_certified} \\
+$\F_3^3$ ($9$-cap) & $27$ & $9$ & exact cap & exact & \id{m33_and_m34_exact_caps_certified} \\
+$\F_3^4$ ($20$-cap) & $81$ & $20$ & exact cap & exact & \id{m33_and_m34_exact_caps_certified} \\
+$\F_5^2$ ($2$D) & $25$ & $10$ & $3^2 = 9$ & $+1$ & \id{m52_and_m53_strict_supermult} \\
+$\F_5^3$ ($3$D) & $125$ & $\mathbf{33}$ & $10 \cdot 3 = 30$ & $+3$ & \id{m52_and_m53_strict_supermult} \\
+$\F_7^3$ ($3$D) & $343$ & $\mathbf{77}$ & $19 \cdot 4 = 76$ & $+1$ & \id{m73_strict_supermult_77} \\
+$\F_5^4$ ($4$D) & $625$ & $\mathbf{103}$ & $10^2 = 100$ & $+3$ & \id{m54_strict_supermult_103} \\
+$(\Z/9\Z)^2$ ($2$D) & $81$ & $\mathbf{27}$ & $5^2 = 25$ & $+2$ & \id{m92_m112_m132_strict_supermult} \\
+$\F_{11}^2$ ($2$D) & $121$ & $\mathbf{38}$ & $6^2 = 36$ & $+2$ & \id{m92_m112_m132_strict_supermult} \\
+$\F_{13}^2$ ($2$D) & $169$ & $\mathbf{51}$ & $7^2 = 49$ & $+2$ & \id{m92_m112_m132_strict_supermult} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Certified $3$-Fibre and Strict Higher-Dimensional Supermultiplicativity]
+\label{thm:witnesses}
+Every witness in Table~\ref{tab:torus} is verified by pure-kernel reduction
+(\id{verifyReversePeel} $= \text{true}$, zero axioms \texttt{[]}). In particular:
+\begin{enumerate}
+  \item The $51$-point reducible set \id{wit3Fibre51} on $\F_7^2 \times \F_3$ has exact fibre
+  profile $(17, 16, 18)$ (\id{fibre3_51_profile}), achieving density $51/147 = 17/49$ and narrowing
+  the open \texttt{dossier\#4} $3$-fibre bracket to $[51, 55]$.
+  \item Strict supermultiplicativity holds in $2$D ($M(5,2)=10>9$, $M(9,2)\ge 27>25$,
+  $M(11,2)\ge 38>36$, $M(13,2)\ge 51>49$), in $3$D ($M(5,3)\ge 33>30$, $M(7,3)\ge 77>76$), and in
+  $4$D ($M(5,4)\ge 103>100$).
+\end{enumerate}
+\end{theorem}
+
+\section{Verification Architecture and Honest Boundaries}
+
+The standalone Lean~4.35.0 package \texttt{TorusSupermult} ($11$ main theorems, $8$ zero-axiom
+\texttt{[]}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) passes
+\texttt{lake build}, \texttt{lean -DwarningAsError=true}, \texttt{leanchecker --fresh},
+the Rust kernel \texttt{nanoda\_bin 0.4.19}, live tamper rejection, and the independent pure-stdlib
+Python oracle \id{scripts/verify_torus_supermult.py} (which parses every list directly out of
+\id{Witnesses.lean} and re-verifies both reverse-peeling and forward-peeling orders plus negative controls).
+
+\medskip
+\noindent\textbf{Honest Verification Boundaries.}
+(i)~The $3$-fibre witness establishes the exact lower bound $M(\F_7^2 \times \F_3) \ge 51$;
+deciding whether the $(19, 18, 18)$ size-$55$ profile is feasible or UNSAT (to push $v_2 \le 18/49$)
+and determining exact upper bounds for $M(5,3)$, $M(7,3)$, $M(5,4)$, $M(9,2)$, $M(11,2)$, and
+$M(13,2)$ remain open computational problems.
+(ii)~AI-assisted research disclosure: AI tools assisted with Rust reverse-peeling search,
+Lean~4 proof engineering, and LaTeX drafting; every theorem and witness was independently
+verified by three kernels and a pure-stdlib Python oracle.
+
+{\sloppy
+\begin{thebibliography}{9}
+\bibitem{ElsholtzPach2020}
+C.~Elsholtz and P.~P. Pach, \emph{Caps and progression-free sets in $\Z_m^n$}, Des. Codes Cryptogr.
+\textbf{88} (2020), 2133--2170.
+
+\bibitem{Pellegrino1970}
+G.~Pellegrino, \emph{Sul massimo ordine delle calotte in $S_{4,3}$}, Matematiche (Catania)
+\textbf{25} (1970), 149--157.
+
+\bibitem{DonahuePillar17}
+A.~S. Donahue, \emph{A New Machine-Checked World Record for the Behrend $4c$ Reflected-Tower
+Constant and the Exact $1$D Reducible Torus Law}, 2026,
+\url{https://github.com/0thernes/erdos142-behrend4c-record-torus}.
+\end{thebibliography}
+}
+
+\end{document}
