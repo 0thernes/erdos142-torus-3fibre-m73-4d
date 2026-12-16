@@ -1,4 +1,8 @@
-import TorusSupermult
+module
+public import TorusSupermult
+
+@[expose] public section
+
 
 #print axioms TorusSupermult.Theory.three_torsion_reducible_iff_3ap_free
 #print axioms TorusSupermult.Theory.odd_group_product_reducible

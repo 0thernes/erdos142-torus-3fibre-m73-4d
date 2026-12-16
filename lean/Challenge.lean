@@ -1,4 +1,8 @@
-import TorusSupermult
+module
+public import TorusSupermult
+
+@[expose] public section
+
 
 namespace Challenge
 
