@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Pillar 21B: Kernel-Certified Torus Reducible Witnesses (`3-Fibre 51`, `3D M(5,3) ≥ 34`,
 #             `3D M(7,3) ≥ 77`, `4D M(5,4) ≥ 103`, `2D M(9,2)..M(13,2)`, `F_3^4` 20-Cap)

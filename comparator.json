@@ -1,19 +1,15 @@
 {
-  "schema_version": "palomar-comparator-0.4",
-  "package": "TorusSupermult",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "challenge": "lean/Challenge.lean",
-  "solution": "lean/Solution.lean",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TorusSupermult.Palomar.target_three_torsion_collapse",
+    "TorusSupermult.Palomar.target_f3_pow_d_reducible_iff_cap",
+    "TorusSupermult.Palomar.target_odd_group_product_reducible"
+  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ],
-  "forbid_sorry": true,
-  "forbid_native_decide": true,
-  "forbid_custom_axioms": true,
-  "targets": [
-    "Challenge.universal_reducible_theory",
-    "Challenge.torus_strict_supermult_witnesses"
   ]
 }

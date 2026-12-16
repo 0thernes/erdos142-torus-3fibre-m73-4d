@@ -1,21 +1,68 @@
-schema_version: "palomar-0.4"
-id: "0thernes-erdos142-Torus_3Fibre_Supermult_M73_4D"
-title: "Universal 3-Torsion Reducibility Collapse (M(3, d) = cap(F_3^d)), Odd-Group Product Supermultiplicativity, a 51-Point 3-Fibre Witness on F_7^2 x F_3, and Strict 2D/3D/4D Reducible Torus Records"
-author: "Alexander Stephen Donahue"
-orcid: "0009-0006-8168-9648"
-affiliation: "Independent Researcher, Spokane, Washington, USA"
-status: "preprint-not-peer-reviewed"
-lean_toolchain: "leanprover/lean4:v4.35.0"
-mathlib: false
-root_module: "TorusSupermult"
-challenge_file: "lean/Challenge.lean"
-solution_file: "lean/Solution.lean"
-axiom_audit_file: "TorusSupermult/VerifyAxioms.lean"
-axiom_scope: "Strictly within [propext, Classical.choice, Quot.sound] (11/11 main theorems; 8/11 depend on ZERO axioms [])"
-target_theorems:
-  - "Challenge.universal_reducible_theory"
-  - "Challenge.torus_strict_supermult_witnesses"
-paper_pdf: "dist/Donahue_2026_Torus_3Fibre_Supermult_M73_4D.pdf"
-arxiv_tarball: "dist/arxiv_submission.tar.gz"
-license_code: "Apache-2.0"
-license_docs: "CC-BY-4.0"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: "Universal 3-Torsion Reducible-Torus Collapse M(3,d) = cap(F_3^d) and Odd-Group Product Supermultiplicativity (Zero-Mathlib Lean 4)"
+  description: "Zero-Mathlib Lean 4.35.0 formalization of three universal structural theorems for Elsholtz-Roth reducible torus blocks on odd abelian groups: (1) in every characteristic-3 abelian group, a subset is reducible iff it is 3-AP-free; (2) exact arbitrary-dimension corollary M(3,d) = cap(F_3^d) for every d : Nat; and (3) universal odd-group product supermultiplicativity showing A x B is reducible in G_1 x G_2 whenever A and B are reducible."
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 68V15
+sources:
+- title: "Universal 3-Torsion Reducible-Torus Collapse M(3,d) = cap(F_3^d) and Odd-Group Product Supermultiplicativity (Zero-Mathlib Lean 4)"
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos142-torus-3fibre-m73-4d
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original zero-Mathlib Lean 4.35.0 formalization (preprint, not externally peer reviewed).
+status:
+  scope: "3 universal zero-Mathlib Lean 4.35.0 theorems ([propext, Classical.choice, Quot.sound]) accompanied by 11 library theorems certifying 10 zero-axiom torus reverse-peeling witnesses up to M(5,4) >= 103. Erdos Problem #142 remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TorusSupermult.Palomar.target_three_torsion_collapse
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusSupermult.Palomar.target_f3_pow_d_reducible_iff_cap
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusSupermult.Palomar.target_odd_group_product_reducible
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, verification criteria, and review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, Rust nanoda_bin 0.4.19, -DwarningAsError=true.
+  notes: AI-assisted formalization under human mathematical oversight; zero sorry, zero native_decide.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0 (-DwarningAsError=true), leanchecker --fresh, Rust nanoda_bin 0.4.19, and Ubuntu CI.

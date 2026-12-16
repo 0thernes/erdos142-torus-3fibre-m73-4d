@@ -1,2 +1,6 @@
-import TorusSupermult.Theory
-import TorusSupermult.Witnesses
+module
+public import TorusSupermult.Theory
+public import TorusSupermult.Witnesses
+
+@[expose] public section
+

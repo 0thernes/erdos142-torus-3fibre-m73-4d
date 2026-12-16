@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Pillar 21A: Universal Reducibility Theorems on Odd Abelian Groups
 
